@@ -3,6 +3,14 @@ local act = wezterm.action
 
 local config = wezterm.config_builder()
 
+local is_windows = wezterm.target_triple:find("windows") ~= nil
+local MOD = is_windows and "ALT" or "CMD"
+local MOD_SHIFT = MOD .. "|SHIFT"
+
+if is_windows then
+	config.default_prog = { "pwsh.exe", "-NoLogo" }
+end
+
 -- =============================================================================
 -- Appearance
 -- =============================================================================
@@ -38,11 +46,13 @@ config.window_close_confirmation = "NeverPrompt"
 -- =============================================================================
 -- Font
 -- =============================================================================
-config.font_dirs = { wezterm.home_dir .. "/Library/Fonts" }
+if not is_windows then
+	config.font_dirs = { wezterm.home_dir .. "/Library/Fonts" }
+end
 config.font = wezterm.font_with_fallback({
 	{ family = "DotGothic16", weight = "Regular" },
 	{ family = "Maple Mono NF", weight = "Regular" },
-	"Apple Color Emoji",
+	is_windows and "Segoe UI Emoji" or "Apple Color Emoji",
 })
 config.font_size = 14.0
 config.line_height = 1.1
@@ -169,19 +179,19 @@ config.keys = {
 	-- Close current pane
 	{
 		key = "w",
-		mods = "CMD",
+		mods = MOD,
 		action = act.CloseCurrentPane({ confirm = true }),
 	},
 	-- Split pane horizontally
 	{
 		key = "d",
-		mods = "CMD",
+		mods = MOD,
 		action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }),
 	},
 	-- Split pane vertically
 	{
 		key = "d",
-		mods = "CMD|SHIFT",
+		mods = MOD_SHIFT,
 		action = act.SplitVertical({ domain = "CurrentPaneDomain" }),
 	},
 	-- Toggle full screen
@@ -193,19 +203,19 @@ config.keys = {
 	-- Toggle pane zoom
 	{
 		key = "z",
-		mods = "CMD",
+		mods = MOD,
 		action = act.TogglePaneZoomState,
 	},
 	-- Search
 	{
 		key = "f",
-		mods = "CMD",
+		mods = MOD,
 		action = act.Search("CurrentSelectionOrEmptyString"),
 	},
 	-- Open URL via Quick Select (mouse-free)
 	{
 		key = "u",
-		mods = "CMD|SHIFT",
+		mods = MOD_SHIFT,
 		action = act.QuickSelectArgs({
 			label = "open url",
 			patterns = { "https?://\\S+" },
@@ -226,13 +236,13 @@ config.keys = {
 	-- Workspace switcher (fuzzy)
 	{
 		key = "s",
-		mods = "CMD",
+		mods = MOD,
 		action = act.ShowLauncherArgs({ flags = "FUZZY|WORKSPACES" }),
 	},
 	-- Create / switch to a named workspace
 	{
 		key = "S",
-		mods = "CMD|SHIFT",
+		mods = MOD_SHIFT,
 		action = act.PromptInputLine({
 			description = "New workspace name:",
 			action = wezterm.action_callback(function(win, pane, line)
@@ -245,13 +255,13 @@ config.keys = {
 	-- Debug overlay (REPL / log)
 	{
 		key = "L",
-		mods = "CMD|SHIFT",
+		mods = MOD_SHIFT,
 		action = act.ShowDebugOverlay,
 	},
 	-- Toggle background opacity (handy for screenshots)
 	{
 		key = "o",
-		mods = "CMD|SHIFT",
+		mods = MOD_SHIFT,
 		action = wezterm.action_callback(function(win)
 			local overrides = win:get_config_overrides() or {}
 			if overrides.window_background_opacity == 1.0 then
@@ -274,11 +284,11 @@ table.insert(config.keys, { key = "l", mods = "CTRL|SHIFT", action = act.Activat
 for i = 1, 8 do
 	table.insert(config.keys, {
 		key = tostring(i),
-		mods = "CMD",
+		mods = MOD,
 		action = act.ActivateTab(i - 1),
 	})
 end
 -- Cmd+9 jumps to the last tab
-table.insert(config.keys, { key = "9", mods = "CMD", action = act.ActivateTab(-1) })
+table.insert(config.keys, { key = "9", mods = MOD, action = act.ActivateTab(-1) })
 
 return config

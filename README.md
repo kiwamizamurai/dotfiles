@@ -8,9 +8,25 @@
 
 ## Usage
 
+### macOS
+
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kiwamizamurai/dotfiles/refs/heads/main/install.sh)"
 ```
+
+### Windows
+
+Turn on Developer Mode (Settings > System > For developers) so the script can create symlinks, then run in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/kiwamizamurai/dotfiles/refs/heads/main/install.ps1 | iex
+```
+
+* Packages come from `winget.json` instead of `Brewfile`, and the zsh setup is ported to PowerShell 7 (`packages/powershell`).
+* WezTerm uses `Alt` where macOS uses `Cmd`.
+* `XDG_CONFIG_HOME` is set to `~/.config` for the user, so configs (including Neovim) live at the same paths as on macOS.
+* Machine-local git settings (the `gh` credential helper path) go to `~/.gitconfig.local`.
+* Fonts (DotGothic16, Maple Mono NF) are not installed automatically.
 
 ## Status
 
