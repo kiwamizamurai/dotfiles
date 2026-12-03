@@ -25,7 +25,14 @@
         { "PackageIdentifier": "Neovim.Neovim" },
         { "PackageIdentifier": "jdx.mise" },
         { "PackageIdentifier": "astral-sh.uv" },
-        { "PackageIdentifier": "wez.wezterm" }
+        { "PackageIdentifier": "wez.wezterm" },
+        { "PackageIdentifier": "Microsoft.PowerToys" },
+        { "PackageIdentifier": "M2Team.NanaZip" },
+        { "PackageIdentifier": "WinsiderSS.SystemInformer" },
+        { "PackageIdentifier": "Safing.Portmaster" },
+        { "PackageIdentifier": "Henry++.simplewall" },
+        { "PackageIdentifier": "WerWolv.ImHex" },
+        { "PackageIdentifier": "Anthropic.ClaudeCode" }
       ]
     }
   ]
