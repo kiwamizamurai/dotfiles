@@ -66,7 +66,6 @@ stow --restow --adopt -v -d "$DOTFILES_DIR/packages" -t "$HOME" starship
 stow --restow --adopt -v -d "$DOTFILES_DIR/packages" -t "$HOME" wezterm
 stow --restow --adopt -v -d "$DOTFILES_DIR/packages" -t "$HOME" atuin
 stow --restow --adopt -v -d "$DOTFILES_DIR/packages" -t "$HOME" github
-stow --restow --adopt -v -d "$DOTFILES_DIR/packages" -t "$HOME" neofetch
 stow --restow --adopt -v -d "$DOTFILES_DIR/packages" -t "$HOME" zsh
 stow --restow --adopt -v -d "$DOTFILES_DIR/packages" -t "$HOME" nvim
 stow --restow --adopt -v -d "$DOTFILES_DIR/packages" -t "$HOME" opencode
