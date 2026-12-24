@@ -168,7 +168,6 @@ cask "font-hackgen"                # HackGen font (Japanese-friendly coding font
 cask "font-hackgen-nerd"           # HackGen Nerd Font (with icons)
 
 # AI
-cask "antigravity-cli"             # Google Antigravity CLI (successor to Gemini CLI)
 cask "claude-code@latest"          # Claude Code CLI by Anthropic
 cask "chatgpt"                     # ChatGPT desktop app
 cask "copilot-cli"                 # GitHub Copilot CLI
