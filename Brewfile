@@ -2,7 +2,6 @@
 tap "charmbracelet/tap"
 tap "productdevbook/tap"
 tap "tw93/tap"
-tap "jundot/omlx", "https://github.com/jundot/omlx"
 
 # =============================================================================
 # CLI Tools
@@ -48,13 +47,11 @@ brew "kubernetes-cli"              # Kubernetes command-line tool (kubectl)
 
 # Cloud
 brew "awscli"                      # AWS command-line interface
-brew "cloudflare-wrangler"         # CLI tool for Cloudflare Workers
+brew "wrangler"                    # CLI tool for Cloudflare Workers
 brew "cloudflared"                 # Cloudflare Tunnel client
 
 # System Monitoring
-brew "bottom"                      # Cross-platform graphical process/system monitor
 brew "btop"                        # Resource monitor with rich UI
-brew "glances"                     # System monitoring tool
 brew "sniffnet"                    # Network traffic monitor
 
 # Development Tools
@@ -76,10 +73,8 @@ brew "stylua"                      # Lua code formatter
 
 # AI & LLM
 brew "llama.cpp"                   # LLM inference in C/C++
-brew "gemini-cli"                  # Google Gemini CLI
 brew "llm"                         # Access large language models from the command-line
-brew "whisper-cpp"                 # Port of OpenAI's Whisper model in C/C++
-brew "jundot/omlx/omlx", trusted: true # LLM inference server optimized for Apple Silicon
+brew "whisper.cpp"                 # Port of OpenAI's Whisper model in C/C++
 
 # Policy & Security
 brew "conftest"                    # Test configuration files using OPA
@@ -173,6 +168,7 @@ cask "font-hackgen"                # HackGen font (Japanese-friendly coding font
 cask "font-hackgen-nerd"           # HackGen Nerd Font (with icons)
 
 # AI
+cask "antigravity-cli"             # Google Antigravity CLI (successor to Gemini CLI)
 cask "claude-code@latest"          # Claude Code CLI by Anthropic
 cask "chatgpt"                     # ChatGPT desktop app
 cask "copilot-cli"                 # GitHub Copilot CLI
